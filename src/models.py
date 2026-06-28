@@ -1,6 +1,6 @@
 import pandas as pd
 from sklearn.linear_model import LogisticRegression
-
+import joblib
 def train_logistic_regression(X_train: pd.DataFrame, y_train: pd.Series) -> LogisticRegression:
     """
     Instancie et entraîne un modèle de Régression Logistique sur les données d'entraînement.
@@ -19,4 +19,5 @@ def train_logistic_regression(X_train: pd.DataFrame, y_train: pd.Series) -> Logi
     model.fit(X_train, y_train)
     
     # 3. Retour de l'objet entraîné
+    joblib.dump(model, "models/model.pkl")
     return model

@@ -1,7 +1,8 @@
+import pandas as pd
 import numpy as np
 from sklearn.model_selection import train_test_split
 from sklearn.metrics import confusion_matrix, accuracy_score
-
+import joblib
 # Importation de nos propres modules locaux
 from src.data import load_data, clean_missing_values
 from src.features import encode_features
@@ -11,10 +12,10 @@ def run_pipeline():
     # 1. Simulation de l'arrivée de données brutes
     # Dans un vrai projet, on utiliserait : df_brut = load_data("data/raw/clients.csv")
     donnees_serveur = {
-        "satisfaction": [4.5, np.nan, 1.2, 3.8, 4.0, 1.5],
-        "statut": ["Resté", "Parti", "Parti", "Resté", np.nan, "Parti"]
+        "satisfaction": [4.5, np.nan, 1.2, 3.8, 4.0, 1.5,4.0, 2.0, 1.2,],
+        "statut": ["Resté", "Parti", "Parti", "Resté", np.nan, "Parti","Resté", "Parti", "Parti"]
     }
-    import pandas as pd
+
     df_brut = pd.DataFrame(donnees_serveur)
     
     print("🚀 Démarrage du Pipeline Modulaire...")
@@ -32,8 +33,11 @@ def run_pipeline():
     # 5. Découpage Train / Test
     X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.3, random_state=42)
     
-    # 6. Entraînement du modèle (via src/models.py)
+ 
+
+# Chargement
     model = train_logistic_regression(X_train, y_train)
+    
     
     # 7. Évaluation finale
     y_pred = model.predict(X_test)
@@ -43,6 +47,7 @@ def run_pipeline():
     print("\n📊 --- RÉSULTATS DU PIPELINE MODULAIRE ---")
     print(f"🎯 Accuracy : {accuracy * 100}%")
     print(f"✅ Vrais Négatifs (TN) : {tn}")
+    print(f"⚠️ Faux Positifs (FP) : {fp}")
     print(f"⚠️ Faux Négatifs (FN) : {fn}")
     print(f"🎯 Vrais Positifs (TP) : {tp}")
 
