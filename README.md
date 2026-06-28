@@ -12,3 +12,4 @@ Ce projet est un pipeline ETL et de Machine Learning développé en Python. Il a
 1. Cloner le dépôt : `git clone <ton-lien-github>`
 2. Installer les dépendances : `pip install -r requirements.txt`
 3. Lancer le pipeline : `python src/pipeline.py`
+Dépôt officiel de la version monolithique.
