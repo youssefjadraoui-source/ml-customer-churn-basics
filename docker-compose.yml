@@ -1,0 +1,6 @@
+pipeline:
+    build: .
+    env_file:
+      - .env
+    depends_on:
+      - db

@@ -11,11 +11,8 @@ from src.models import train_logistic_regression
 def run_pipeline():
     # 1. Simulation de l'arrivée de données brutes
     # Dans un vrai projet, on utiliserait : df_brut = load_data("data/raw/clients.csv")
-    donnees_serveur = {
-        "satisfaction": [4.5, np.nan, 1.2, 3.8, 4.0, 1.5,4.0, 2.0, 1.2,],
-        "statut": ["Resté", "Parti", "Parti", "Resté", np.nan, "Parti","Resté", "Parti", "Parti"]
-    }
-
+    
+    donnees_serveur=pd.read_csv("data/raw/clients.csv")
     df_brut = pd.DataFrame(donnees_serveur)
     
     print("🚀 Démarrage du Pipeline Modulaire...")
